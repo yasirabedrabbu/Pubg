@@ -1,5 +1,6 @@
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BRAND_BN, BrandLogo} from './Brand';
+import {IconArrowRight, IconFollow, IconLike} from './icons';
 
 const BN = `'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI', sans-serif`;
 const INK = '#241610';
@@ -13,12 +14,13 @@ export const Cta = ({id, frames}: {id: string; frames: number}) => {
   const like = frame > 8 * fps && frame < 10 * fps;
   const pop = spring({frame: frame - 8 * fps, fps, config: {damping: 11}});
   const box: React.CSSProperties = {
-    position: 'absolute', fontFamily: BN, fontWeight: 800, color: '#fffaf0',
+    position: 'absolute', display: 'inline-flex', alignItems: 'center', gap: 10,
+    fontFamily: BN, fontWeight: 800, color: '#fffaf0', lineHeight: 1.1,
     background: '#c4333a', border: `4px solid ${INK}`, borderRadius: 999,
-    padding: vertical ? '10px 28px' : '8px 24px', fontSize: vertical ? 34 : 30,
+    padding: vertical ? '10px 28px 12px 22px' : '8px 24px 10px 20px', fontSize: vertical ? 34 : 30,
     boxShadow: '0 6px 0 rgba(0,0,0,0.25)', letterSpacing: 0.2,
   };
-  const bn = (v: number) => v.toLocaleString('bn-BD');
+  const likeBadge = vertical ? 150 : 120;
 
   return (
     <>
@@ -38,7 +40,10 @@ export const Cta = ({id, frames}: {id: string; frames: number}) => {
           </div>
           {!end && (
             <div style={{...box, left: 48, top: 224, background: '#c4333a'}}>
-              <span style={{color: '#ffd76a'}}>Follow</span> ➜ {n < 10 ? 'পরের Reel' : 'পর্ব ০২'}
+              <IconFollow size={34} color="#ffd76a" strokeWidth={2.2} />
+              <span style={{color: '#ffd76a'}}>Follow</span>
+              <IconArrowRight size={30} color="#fffaf0" strokeWidth={2.4} />
+              <span>{n < 10 ? 'পরের Reel' : 'পর্ব ০২'}</span>
             </div>
           )}
         </>
@@ -53,8 +58,17 @@ export const Cta = ({id, frames}: {id: string; frames: number}) => {
         </div>
       )}
       {like && (
-        <div style={{position: 'absolute', right: vertical ? 160 : 180, top: vertical ? 330 : 120, fontSize: vertical ? 120 : 96, transform: `scale(${pop})`}}>
-          👍
+        <div
+          style={{
+            position: 'absolute', right: vertical ? 160 : 180, top: vertical ? 330 : 120,
+            width: likeBadge, height: likeBadge, borderRadius: '50%',
+            background: '#e4572e', border: `7px solid ${INK}`,
+            boxShadow: '0 8px 0 rgba(0,0,0,0.25)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            transform: `scale(${pop}) rotate(-8deg)`,
+          }}
+        >
+          <IconLike size={likeBadge * 0.6} color="#fffaf0" strokeWidth={2.2} />
         </div>
       )}
     </>
