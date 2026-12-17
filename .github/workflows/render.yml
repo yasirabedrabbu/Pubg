@@ -11,12 +11,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20}
-      - run: |
-          git clone --depth 1 https://github.com/yasirabedrabbu/bidesh-ferot-remotion.git /tmp/old
-          mkdir -p src/engine
-          cp -r /tmp/old/src/art src/
-          cp /tmp/old/src/engine/util.ts src/engine/
-          cp /tmp/old/src/types.ts /tmp/old/src/theme.ts src/
       - run: npm install
       - run: node scripts/make-sfx.mjs
       - run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.id }}.mp4

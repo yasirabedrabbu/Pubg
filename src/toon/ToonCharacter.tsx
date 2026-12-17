@@ -154,7 +154,7 @@ const Arm: React.FC<{
   hold?: PropKey;
   uid: string;
   openHand: boolean;
-}> = ({pose, spec, side, hold, openHand}) => {
+}> = ({pose, spec, side, hold, uid, openHand}) => {
   const [sh, el, ha] = pose;
   const sl = spec.outfit.sleeve;
   const sleeveCol = spec.outfit.type === 'saree' ? spec.outfit.c3 : spec.outfit.c1;
@@ -263,7 +263,7 @@ const Head: React.FC<{p: ToonCharProps; blink: number}> = ({p, blink}) => {
       {/* brows */}
       {[-1, 1].map((side) => (
         <g key={side} transform={`translate(${side * 56} ${-72 - hl - (side === -1 ? emo.asym * 2.2 : 0)}) rotate(${side * rot})`}>
-          <path d={`M -34 4 Q 0 ${-spec.hairStyle === 'short' ? -2 : -10} 34 2`} stroke={spec.hairStyle === 'topi' || spec.hairStyle === 'saree' || spec.hairStyle === 'bald' ? '#cfc9bd' : hair} strokeWidth={spec.female ? 11 : 15} fill="none" strokeLinecap="round" />
+          <path d={`M -34 4 Q 0 ${spec.hairStyle === 'short' ? -2 : -10} 34 2`} stroke={spec.hairStyle === 'topi' || spec.hairStyle === 'saree' || spec.hairStyle === 'bald' ? '#cfc9bd' : hair} strokeWidth={spec.female ? 11 : 15} fill="none" strokeLinecap="round" />
         </g>
       ))}
 
