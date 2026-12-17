@@ -1,4 +1,4 @@
-# Style Guide — "Story with Nur" look, applied to এই শহরে আমাদের সংসার
+# Style Guide - "Story with Nur" look, applied to এই শহরে আমাদের সংসার
 
 Reference: `C:/Users/yasir/Downloads/Video/চাচা হজ্জ করে আসছে.mp4` (14s, 1920×1080) + the 4:37 reel.
 Target output: 9:16 (1080×1920) reels @ 60fps + 16:9 `long`, original story from `script.md`.
@@ -19,7 +19,7 @@ Target output: 9:16 (1080×1920) reels @ 60fps + 16:9 `long`, original story fro
 - Cardboard characters (sajib: blue check shirt; rayhan: orange tee + chain; rifat: red tee + cape flag; kamal: white shirt + navy tie; bacchu: green shirt + stubble).
 
 ## 3. Backgrounds (all SVG, drawn in `src/toon/Backdrop.tsx`)
-- `bazar`: sunny village market — cream sky, sun halo, clouds, birds, wires, red/white striped awning, navy sign "ভাই ভাই স্টোর", shelves of jars, hanging snack packets, wooden counter with scallop trim, veg crates, tree, mud-sand ground.
+- `bazar`: sunny village market - cream sky, sun halo, clouds, birds, wires, red/white striped awning, navy sign "ভাই ভাই স্টোর", shelves of jars, hanging snack packets, wooden counter with scallop trim, veg crates, tree, mud-sand ground.
 - `living`: mint wall + wainscot, window with curtains + sun, 3 photo frames, wall clock, ceiling fan, maroon sofa, rug, plant.
 - `kitchen`: cream wall + tiles, shelf jars (ডাল/মশলা/চিনি/চা), plates, window, utensil rail, wooden counter, veggies, gas pot with animated steam.
 - `office`: cool blue-grey wall, window with buildings, whiteboard chart + sticky notes, clock, filing cabinet, desk with monitor, red file, pen, chair, plant.
@@ -40,7 +40,7 @@ Target output: 9:16 (1080×1920) reels @ 60fps + 16:9 `long`, original story fro
 
 ## 5. Subtitles & Safe zones
 - Font: **Noto Sans Bengali** 800 (fallback Hind Siliguri / Nirmala UI).
-- Style: single dark rounded pill (`rgba(20,18,18,0.86)`), white text, **one key word in yellow `#ffc42e`** — matches reference.
+- Style: single dark rounded pill (`rgba(20,18,18,0.86)`), white text, **one key word in yellow `#ffc42e`** - matches reference.
 - Position (9:16): bottom ≥ 310px (bottom 15% = 288px must stay empty), right margin 140px (right 12% = 130px empty), left 60px.
 - Position (16:9): bottom 170px (bottom 15% = 162px empty), left/right 60px.
 - CTA: red "Follow ➜ পরের Reel" pill top-left (y=120), 👍 pop at 8–10s at right 160px (outside right-12% zone), end label top-left below it. Nothing placed in the bottom 15% or right 12%.
@@ -49,5 +49,5 @@ Target output: 9:16 (1080×1920) reels @ 60fps + 16:9 `long`, original story fro
 - DO keep every object outlined and warm; keep characters large (they fill ~55% of frame height in solo shots).
 - DO reuse `TOON` specs + `Backdrop` for every scene; never draw a character ad-hoc per scene.
 - DON'T add realistic textures, photo backgrounds, thin gray lines, or un-outlined text boxes.
-- DON'T put logo/intro in first 2s — start on hook dialogue + expression.
-- DON'T clone the reference channel's characters/story 1:1 — same visual language, original cast from `script.md`.
+- DON'T put logo/intro in first 2s - start on hook dialogue + expression.
+- DON'T clone the reference channel's characters/story 1:1 - same visual language, original cast from `script.md`.

@@ -9,10 +9,10 @@ const FONT = `${fontFamily}, 'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI',
 const KEY = /^(Chicken|Dinner|Winner|Follow|Subscribe|Like|Comment|মাইক|কমেন্ট|বাজার|গেম|ভুল|স্বপ্ন|ভাড়া|টাকা|পিকনিক|কোচিং|ব্যথা|আব্বু|তানিয়া|বাচ্চু|সজীব|রায়হান|শিরিন|মতিন|রিফাত|মিতু|কাশেম|কামাল|আমেনা)/;
 
 const pickHighlight = (words: string[]) => {
-  const hit = words.findIndex((w) => KEY.test(w.replace(/[?!,."—“”]/g, '')));
+  const hit = words.findIndex((w) => KEY.test(w.replace(/[?!,."-“”]/g, '')));
   if (hit >= 0) return hit;
   let best = 0;
-  words.forEach((w, i) => { if (w.replace(/[?!,."—“”]/g, '').length > words[best].replace(/[?!,."—“”]/g, '').length) best = i; });
+  words.forEach((w, i) => { if (w.replace(/[?!,."-“”]/g, '').length > words[best].replace(/[?!,."-“”]/g, '').length) best = i; });
   return best;
 };
 
