@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
 
-// "গল্প জোনাকি" brand mark — channel logo from Public/brand/logo.webp
+// "গল্প জোনাকি" brand mark — channel logo from public/brand/logo.webp
 // (glowing firefly reading a red storybook on a night-blue disc).
 export const BrandLogo: React.FC<{size?: number; uid?: string}> = ({size = 96}) => (
   <div

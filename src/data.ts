@@ -21,5 +21,6 @@ export const loadReel = async (id: string): Promise<ReelData> => {
     const [a, b] = time.split('-->');
     return {start: sec(a), end: sec(b), text: lines.join(' ')};
   });
-  return {id, cues, frames: Math.ceil((cues[cues.length - 1].end + 1.2) * FPS)};
+  // + 1.2s breathing room, + 3.4s outro card (like/comment/follow/subscribe)
+  return {id, cues, frames: Math.ceil((cues[cues.length - 1].end + 1.2 + 3.4) * FPS)};
 };

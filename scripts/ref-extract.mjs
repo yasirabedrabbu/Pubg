@@ -45,7 +45,7 @@ for (const [idx, name] of [[2, 'ref_879s'], [3, 'ref_625s']]) {
   const outDir = `ref_frames/${name}`;
   fs.mkdirSync(outDir, {recursive: true});
   try {
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', info[idx].p, '-vf', "select='gt(scene,0.35)',scale=1280:-2", '-vsync', 'vfr', '-q:v', '4', path.join(outDir, 'scene_%03d.jpg')], {maxBuffer: 1024 * 1024 * 64});
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', info[idx].p, '-vf', "select='gt(scene,0.35)',scale=1280:-2", '-fps_mode', 'vfr', '-q:v', '4', path.join(outDir, 'scene_%03d.jpg')], {maxBuffer: 1024 * 1024 * 64});
   } catch (e) {
     console.log('scene extract fail', name, String(e).slice(0, 200));
   }

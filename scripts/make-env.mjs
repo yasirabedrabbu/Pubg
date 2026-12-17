@@ -65,7 +65,8 @@ if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/mak
   const env = {};
   for (let i = 1; i <= 9; i++) {
     const id = `reel0${i}`;
-    env[id] = wavEnvelope(path.join(root, 'Public', id, `${id}.wav`));
+    // WAVs stay local (they are git-ignored); the generated env.json is committed.
+    env[id] = wavEnvelope(path.join(root, 'public', id, `${id}.wav`));
   }
   fs.writeFileSync(path.join(root, 'src', 'env.json'), JSON.stringify(env));
   console.log(Object.fromEntries(Object.entries(env).map(([k, v]) => [k, v.length])));

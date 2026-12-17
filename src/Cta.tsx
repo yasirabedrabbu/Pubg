@@ -57,11 +57,6 @@ export const Cta = ({id, frames}: {id: string; frames: number}) => {
           👍
         </div>
       )}
-      {end && (
-        <div style={{...box, left: vertical ? 48 : 40, top: vertical ? 320 : 120, background: '#1f3a63'}}>
-          {n < 10 ? `${BRAND_BN} | পর্ব ০১ • Reel ${bn(n)}/১০` : 'চলবে… পর্ব ০২ খুব শীঘ্রই'}
-        </div>
-      )}
     </>
   );
 };
