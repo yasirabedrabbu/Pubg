@@ -30,13 +30,31 @@ node scripts/make-sfx.mjs
 npx remotion studio src/index.ts
 ```
 
-## Render (GitHub Actions)
+## Render — লোকালি (`scripts/render.mjs`)
+
+```powershell
+npm run render -- reel01                 # শুধু reel01 (60fps, 1080x1920) → out/reel01.mp4
+npm run render -- long                   # ফুল ভিডিও (1920x1080) → out/long.mp4
+npm run render:all                       # reel01..reel10 + long (সব)
+npm run render -- reel01 --preview       # ফাস্ট প্রিভিউ (0.5x সাইজ, CRF 28)
+npm run render -- reel01 --frames=0-299  # শুধু প্রথম ৫ সেকেন্ড
+npm run render -- reel01 --still=560     # একটা ফ্রেম PNG → out/stills/reel01_560.png
+npm run render -- reel01 --scale=0.5 --crf=20 --concurrency=4 --codec=h265 --audio-bitrate=192k
+npm run list                             # কোন কোন আইডি আছে
+```
+
+## Render — GitHub Actions
 
 1. Code push করুন।
 2. **Actions → Render → Run workflow** চাপুন।
-3. শেষ হলে **Artifacts** থেকে video download করুন।
+3. অপশনগুলো:
+   - **target** — `all` (সব reel + long) বা যেকোনো একটা (`reel01` … `reel10`, `long`)
+   - **preview** — ফাস্ট প্রিভিউ (0.5x সাইজ, CRF 28)
+   - **frames** — আংশিক রেন্ডার, যেমন `0-299`
+   - **still** — একটা ফ্রেম PNG (শুধু একটা reel/long সিলেক্ট করুন)
+   - **crf / scale / outdir** — কোয়ালিটি, রেজোলিউশন স্কেল, আউটপুট ফোল্ডার
+4. শেষ হলে **Artifacts** থেকে video/PNG download করুন।
 
 ## বাকি কাজ
 
-Reel 10-এর voice ও SRT। পাওয়া গেলে `public/reel10/`-এ রেখে
-`src/data.ts` আর `render.yml`-এ `reel10` যোগ করতে হবে।
+সব রিল (reel01–reel10) ও `long` রেডি — `public/reel10/` ও `src/env.json`-এ reel10 যোগ করা আছে।
