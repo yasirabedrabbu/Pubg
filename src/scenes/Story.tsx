@@ -1,5 +1,5 @@
-import {useAudioData} from '@remotion/media-utils';
-import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import ENV from '../env.json';
 import {EMO, blendEmo} from '../art/emotion';
 import {mouthParams} from '../art/mouth';
 import {Cue} from '../data';
@@ -110,7 +110,7 @@ const ink = {stroke: INK, strokeWidth: 8, strokeLinejoin: 'round' as const, stro
 export const Story = ({id, cues}: {id: string; cues: Cue[]}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
-  const audio = useAudioData(staticFile(`${id}/${id}.wav`));
+  const env: number[] = (ENV as Record<string, number[]>)[id] ?? [];
   const t = frame / fps;
   const vertical = height > width;
   const shots = R[id] ?? R.reel01;
@@ -133,12 +133,12 @@ export const Story = ({id, cues}: {id: string; cues: Cue[]}) => {
   const zoom = baseZoom + push;
   const shakeK = actors.some((a) => a.includes(' shock') || a.includes(' laugh')) ? Math.sin(t * 42) * (actors.some((a) => a.includes(' shock')) ? 5 : 3) * enter : 0;
 
+  // Lip-sync level comes from the pre-computed voice envelope (src/env.json).
   const level = (at: number) => {
-    if (!audio) return 0;
-    const i = Math.max(0, Math.floor(at * audio.sampleRate));
-    const part = audio.channelWaveforms[0].slice(i, i + Math.floor(audio.sampleRate / 30));
-    if (!part.length) return 0;
-    return Math.sqrt(part.reduce((s, v) => s + v * v, 0) / part.length);
+    if (!env.length) return 0;
+    const i = Math.floor(at * 60);
+    if (i < 0 || i >= env.length) return 0;
+    return env[i] * 0.28;
   };
   const shapeFor = (v: number) => (v < 0.02 ? 'X' : v < 0.07 ? 'B' : v < 0.15 ? 'C' : 'D');
 
@@ -228,17 +228,6 @@ export const Story = ({id, cues}: {id: string; cues: Cue[]}) => {
           )}
         </g>
       </svg>
-
-      {shots.slice(1).map((s) => {
-        const at = startOf(s);
-        if (!Number.isFinite(at)) return null;
-        const name = s[3] === 'win' ? 'win' : s[3] && s[3] !== 'cape' ? 'pop' : 'whoosh';
-        return (
-          <Sequence key={s[0]} from={Math.round(at * fps)} durationInFrames={fps}>
-            <Audio src={staticFile(`sfx/${name}.wav`)} volume={0.3} />
-          </Sequence>
-        );
-      })}
     </AbsoluteFill>
   );
 };
