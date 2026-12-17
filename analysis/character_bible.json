@@ -1,0 +1,45 @@
+{
+  "source_reference": {
+    "primary": "C:/Users/yasir/Downloads/Video/চাচা হজ্জ করে আসছে.mp4 (14.1s, 1920x1080, 30fps)",
+    "secondary": "C:/Users/yasir/Downloads/Video/আপনার কোন স্বপ্নটা 'তোর ভালোর জন্য' বলে থামায়ে দেওয়া হইছিল..mp4 (277.5s, 720x900, 30fps)",
+    "others": ["খালাতো বোনের সাথে বিয়ে পার্ট ১১ ... (879s, 1280x720)", "বিদেশ যাওয়া নাকি গ্রামে ব্যবসা ... (625s, 1920x1080)"]
+  },
+  "style_tokens": {
+    "ink": "#241610",
+    "line_weight": "8-12px at 1080 world width; every character, prop and background object has a dark outline",
+    "skin_base": ["#d49a68", "#c98a58", "#b9794a", "#c08a5c"],
+    "skin_shade": ["#b47a4c", "#a96e42", "#975f36", "#9d6c44"],
+    "background_warm": ["#fbeccd", "#f7d99a", "#a55b3a", "#e8c793", "#f4d8a4", "#ecd9b3"],
+    "accent": ["#c4333a", "#e8b23a", "#2b8a68", "#1f3a63", "#3f74b8", "#8b57b8"],
+    "night": ["#232b55", "#3a4478", "#ffcb7a"],
+    "rain": ["#4f6382", "#7c92b0", "#aab8cb", "#ffd98a"],
+    "shading": "flat fill + one soft lighter highlight on head/shoulder and one darker side shadow; no realistic gradients",
+    "outline_shading": "thick warm-black stroke, rounded joins and caps"
+  },
+  "proportions": {
+    "head": "large round head (~2.6x body width), big white eyes with brown iris + highlights, thick brows",
+    "body": "short torso, rounded thick limbs drawn as outlined capsules, large rounded hands",
+    "height_unit": "world height 1400 units, feet at y=1540 (floor line)"
+  },
+  "characters": {
+    "shirin": {"role": "মা, ৪৩", "gender": "female", "skin": "#d49a68", "hair": "#1b1310", "hairStyle": "bun", "outfit": "green saree #2b8a68 with red border #d4463a and yellow blouse #e8b23a", "accessories": ["red bindi", "bangles"], "height": 0.92, "ref_archetype": "মা in green saree with red border (ref_short)"},
+    "amena": {"role": "দাদি, ৬৭", "gender": "female", "skin": "#c08a5c", "hair": "#b8b4ae", "hairStyle": "saree", "outfit": "off-white saree #e6e0d0 with grey-blue border #74808f", "accessories": ["round glasses", "bangles"], "height": 0.88, "ref_archetype": "elderly grandmother in white saree"},
+    "mitu": {"role": "মেয়ে, ১৬", "gender": "female", "skin": "#d49a68", "hair": "#1d120d", "hairStyle": "bun", "outfit": "purple kurta #8b57b8 with yellow dupatta #f2c94c, dark trousers #3d3552", "accessories": ["bindi", "bangles"], "height": 0.82, "ref_archetype": "young girl in colorful kurti"},
+    "tania": {"role": "২১", "gender": "female", "skin": "#d49a68", "hair": "#1b1210", "hairStyle": "long", "outfit": "teal kurta #1c8a86 with cream dupatta #d5f5f0, dark pants #29405c", "accessories": ["bindi", "bangles"], "height": 0.90, "ref_archetype": "young working woman"},
+    "sajib": {"role": "ছেলে, ২২ (হিরো)", "gender": "male", "skin": "#c98a58", "hair": "#17110d", "hairStyle": "short", "outfit": "blue-white check shirt #3f74b8/#e9eff7 with rolled sleeves, dark trousers #2c3445", "accessories": ["wrist watch"], "height": 0.96, "ref_archetype": "young man in red check shirt (ref_short)"},
+    "matin": {"role": "বাবা, ৪৮", "gender": "male", "skin": "#b9794a", "hair": "#17110d", "hairStyle": "side", "outfit": "olive check shirt #88936a/#eef0e0, blue lungi #3f6f8e", "accessories": ["glasses", "moustache", "watch"], "height": 0.94, "ref_archetype": "middle-aged father"},
+    "rayhan": {"role": "ছেলে, ১৭", "gender": "male", "skin": "#c98a58", "hair": "#15100c", "hairStyle": "side", "outfit": "orange t-shirt #e87b2c with yellow stripes #ffd45c, blue jeans #2f4b78", "accessories": ["chain"], "height": 0.88, "ref_archetype": "teenager in bright t-shirt (ref_short boy in yellow tee)"},
+    "rifat": {"role": "ছেলে, ১০", "gender": "male", "skin": "#d49a68", "hair": "#17110d", "hairStyle": "curly", "outfit": "red t-shirt #d23b32, dark pants #2f3d63, red sneakers", "accessories": ["red cape (scene prop)"], "height": 0.68, "ref_archetype": "small kid in red shirt"},
+    "bacchu": {"role": " колега, ২৬", "gender": "male", "skin": "#c98a58", "hair": "#16110d", "hairStyle": "short", "outfit": "green shirt #4e8a55, dark trousers #33384a", "accessories": ["stubble", "watch"], "height": 0.92, "ref_archetype": "shopkeeper in green shirt (ref_short)"},
+    "kamal": {"role": "বস, ৫০", "gender": "male", "skin": "#b9794a", "hair": "#4d4a46", "hairStyle": "side", "outfit": "white shirt #f2f0e8 with navy tie #2f4d7a, dark trousers", "accessories": ["glasses", "moustache", "watch"], "height": 0.98, "ref_archetype": "stern boss in white shirt and tie"},
+    "kashem": {"role": "বাড়িওয়ালা, ৬০", "gender": "male", "skin": "#c08a58", "hair": "#ece8de", "hairStyle": "topi", "outfit": "off-white panjabi #f2ecdd, white pants, red checked gamcha", "accessories": ["white topi", "white beard", "round glasses", "prayer beads"], "height": 0.95, "ref_archetype": "হজ্জ-returned grandfather with topi, white beard, round glasses and red check scarf (ref_short)"}
+  },
+  "props": {
+    "phone": "dark slate smartphone #2b3345 with light-blue screen #8fd3ff",
+    "bag": "brown cloth shopping bag #d98b3a",
+    "chai": "small tea glass #f4e3c0 with tea #c47a3a and steam",
+    "notebook": "red cover khata #c63c34 with cream pages",
+    "money": "green ৳ note bundle #6f9f6a",
+    "tray": "wooden egg tray #c99a62 with round compartments"
+  }
+}
