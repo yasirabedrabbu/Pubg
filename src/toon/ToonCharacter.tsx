@@ -333,11 +333,11 @@ const Head: React.FC<{p: ToonCharProps; blink: number}> = ({p, blink}) => {
 
       {/* front hair / headwear */}
       {spec.hairStyle === 'short' && (
-        <path d={`M -142 -14 C -152 -104 -84 -ry -8 -ry -10 C 76 -ry -10 148 -104 142 -16 C 122 -70 66 -86 16 -92 C -46 -88 -108 -68 -142 -14 Z`} fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+        <path d="M -142 -8 C -152 -100 -86 -156 0 -156 C 86 -156 152 -100 142 -8 C 120 -64 68 -90 12 -92 C -48 -90 -112 -66 -142 -8 Z" fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
       )}
       {spec.hairStyle === 'side' && (
         <g>
-          <path d={`M -142 -12 C -152 -108 -82 -ry -8 -ry -12 C 80 -ry -12 150 -106 142 -18 C 126 -72 88 -70 30 -66 C 20 -98 -50 -96 -142 -12 Z`} fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+          <path d="M -142 -8 C -152 -104 -84 -158 2 -158 C 88 -158 152 -102 142 -8 C 124 -56 78 -60 28 -62 C 18 -98 -48 -98 -142 -8 Z" fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
           <path d="M -66 -120 Q 0 -136 62 -112" stroke={hairHi} strokeWidth={8} fill="none" strokeLinecap="round" />
         </g>
       )}
@@ -345,11 +345,11 @@ const Head: React.FC<{p: ToonCharProps; blink: number}> = ({p, blink}) => {
         <path d={`M -144 -6 C -170 -80 -120 -140 -78 -132 C -70 -172 -8 -182 8 -144 C 46 -176 108 -150 100 -108 C 152 -98 164 -40 140 -6 C 122 -58 84 -80 26 -84 C -30 -92 -104 -72 -144 -6 Z`} fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
       )}
       {spec.hairStyle === 'bun' && (
-        <path d={`M -144 -8 C -156 -104 -88 -ry -4 -ry -8 C 84 -ry -8 150 -104 143 -14 C 112 -78 58 -90 8 -96 C -52 -90 -112 -66 -144 -8 Z`} fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+        <path d="M -144 -4 C -154 -102 -88 -158 0 -158 C 88 -158 154 -102 144 -4 C 122 -62 66 -92 8 -94 C -52 -92 -114 -64 -144 -4 Z" fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
       )}
       {spec.hairStyle === 'long' && (
         <g>
-          <path d={`M -144 -8 C -156 -104 -88 -ry -4 -ry -8 C 84 -ry -8 150 -104 143 -14 C 104 -72 38 -92 -20 -90 C -72 -84 -118 -62 -144 -8 Z`} fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+          <path d="M -144 -4 C -154 -102 -88 -158 0 -158 C 88 -158 154 -102 144 -4 C 122 -58 70 -70 20 -72 C -30 -92 -104 -70 -144 -4 Z" fill={hair} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
           <path d="M -64 -118 Q 0 -134 64 -112" stroke={hairHi} strokeWidth={8} fill="none" strokeLinecap="round" />
         </g>
       )}
