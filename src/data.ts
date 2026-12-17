@@ -1,7 +1,7 @@
 ﻿import {staticFile} from 'remotion';
 
 export const FPS = 60;
-export const IDS = ['01', '02', '03', '04', '05', '06', '07', '08', '09'].map((n) => `reel${n}`);
+export const IDS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'].map((n) => `reel${n}`);
 
 export type MouthCue = {start: number; end: number; value: string};
 export type Cue = {start: number; end: number; text: string};

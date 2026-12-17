@@ -63,10 +63,12 @@ export const wavEnvelope = (file) => {
 if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('scripts/make-env.mjs')) {
   const root = process.cwd();
   const env = {};
-  for (let i = 1; i <= 9; i++) {
-    const id = `reel0${i}`;
+  for (let i = 1; i <= 10; i++) {
+    const id = `reel${String(i).padStart(2, '0')}`;
+    const wav = path.join(root, 'public', id, `${id}.wav`);
     // WAVs stay local (they are git-ignored); the generated env.json is committed.
-    env[id] = wavEnvelope(path.join(root, 'public', id, `${id}.wav`));
+    if (!fs.existsSync(wav)) continue;
+    env[id] = wavEnvelope(wav);
   }
   fs.writeFileSync(path.join(root, 'src', 'env.json'), JSON.stringify(env));
   console.log(Object.fromEntries(Object.entries(env).map(([k, v]) => [k, v.length])));

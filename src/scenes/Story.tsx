@@ -145,7 +145,6 @@ export const Story = ({id, cues}: {id: string; cues: Cue[]}) => {
   const viewBox = vertical ? '0 0 1080 1920' : '-420 460 1920 1080';
   const cx = vertical ? 540 : 540;
   const cy = vertical ? 980 : 990;
-  const bannerY = vertical ? 400 : 640;
   const charScale = vertical ? (solo ? 0.7 : 0.64) : solo ? 0.68 : 0.62;
 
   return (
@@ -219,15 +218,44 @@ export const Story = ({id, cues}: {id: string; cues: Cue[]}) => {
             const col = ['#ffd23f', '#e4572e', '#3bceac', '#fff', '#4f86c6'][i % 5];
             return <rect key={i} x={x} y={y} width={18} height={32} rx={3} fill={col} stroke={INK} strokeWidth={4} transform={`rotate(${(since * 5 + i * 37) % 360} ${x} ${y})`} />;
           })}
-          {fx && fx !== 'tray' && fx !== 'win' && fx !== 'cape' && (
-            <g transform={`translate(540 ${bannerY}) scale(${Math.max(0.01, enter)})`}>
-              <rect x={-Math.max(240, fx.length * 36)} y={-76} width={Math.max(480, fx.length * 72)} height={142} rx={40} fill="#fff6dd" stroke={INK} strokeWidth={10} />
-              <rect x={-Math.max(224, fx.length * 34)} y={-62} width={Math.max(448, fx.length * 68)} height={114} rx={30} fill="none" stroke="#e8a82a" strokeWidth={5} />
-              <text y={16} fontSize={58} fontWeight={700} textAnchor="middle" fontFamily="Hind Siliguri" fill={INK}>{fx}</text>
-            </g>
-          )}
         </g>
       </svg>
+
+      {/* Impact / expression banner — right column beside the brand badge, never overlapping it */}
+      {fx && fx !== 'tray' && fx !== 'win' && fx !== 'cape' && (
+        <div
+          style={{
+            position: 'absolute',
+            top: vertical ? 88 : 28,
+            right: vertical ? 140 : 80,
+            width: vertical ? 450 : 600,
+            display: 'flex',
+            justifyContent: 'flex-end',
+            transform: `scale(${Math.max(0.01, enter)})`,
+            transformOrigin: 'top right',
+          }}
+        >
+          <div
+            style={{
+              fontFamily: `'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI', sans-serif`,
+              fontWeight: 800,
+              color: INK,
+              background: '#fff6dd',
+              border: `${vertical ? 7 : 6}px solid ${INK}`,
+              boxShadow: 'inset 0 0 0 4px #e8a82a, 0 5px 0 rgba(0,0,0,0.22)',
+              borderRadius: 30,
+              padding: vertical ? '10px 20px 16px' : '8px 20px 12px',
+              textAlign: 'center',
+              fontSize: vertical ? (fx.length > 15 ? 28 : fx.length > 9 ? 34 : 40) : fx.length > 15 ? 38 : 46,
+              lineHeight: 1.22,
+              maxWidth: '100%',
+              boxSizing: 'border-box',
+            }}
+          >
+            {fx}
+          </div>
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

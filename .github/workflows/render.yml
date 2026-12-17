@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [reel01, reel02, reel03, reel04, reel05, reel06, reel07, reel08, reel09, long]
+        id: [reel01, reel02, reel03, reel04, reel05, reel06, reel07, reel08, reel09, reel10, long]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
