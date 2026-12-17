@@ -145,7 +145,7 @@ export const Story = ({id, cues}: {id: string; cues: Cue[]}) => {
   const viewBox = vertical ? '0 0 1080 1920' : '-420 460 1920 1080';
   const cx = vertical ? 540 : 540;
   const cy = vertical ? 980 : 990;
-  const bannerY = vertical ? 300 : 640;
+  const bannerY = vertical ? 400 : 640;
   const charScale = vertical ? (solo ? 0.7 : 0.64) : solo ? 0.68 : 0.62;
 
   return (
