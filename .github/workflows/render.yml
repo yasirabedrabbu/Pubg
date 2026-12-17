@@ -1,0 +1,26 @@
+﻿name: Render
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [reel01, reel02, reel03, reel04, reel05, reel06, reel07, reel08, reel09, long]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: |
+          git clone --depth 1 https://github.com/yasirabedrabbu/bidesh-ferot-remotion.git /tmp/old
+          mkdir -p src/engine
+          cp -r /tmp/old/src/art src/
+          cp /tmp/old/src/engine/util.ts src/engine/
+          cp /tmp/old/src/types.ts /tmp/old/src/theme.ts src/
+      - run: npm install
+      - run: node scripts/make-sfx.mjs
+      - run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.id }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: out/${{ matrix.id }}.mp4

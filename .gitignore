@@ -1,0 +1,8 @@
+﻿node_modules/
+out/
+out_frames/
+ref_frames/
+*.mp4
+*.mov
+*.wav
+.cache/
