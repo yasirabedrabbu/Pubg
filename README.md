@@ -10,14 +10,24 @@ Remotion দিয়ে বানানো 2D animation project।
 ## Folder
 
 ```
-public/reelXX/reelXX.wav   voice
-public/reelXX/reelXX.srt   caption
-src/scenes/Story.tsx       scene, character, emotion
-src/scenes/cast.ts         character-এর চেহারা ও পোশাক
-src/Captions.tsx           highlight caption
-src/Cta.tsx                Follow, 👍, serial label
-scripts/make-sfx.mjs       sound effect
+public/reelXX/reelXX.wav (বা .mp3)   voice
+public/reelXX/reelXX.srt             caption
+src/scenes/Story.tsx                 scene, character, emotion
+src/toon/spec.ts                     character-এর চেহারা ও পোশাক
+src/toon/Backdrop.tsx                ব্যাকগ্রাউন্ড সেট
+src/Captions.tsx                     highlight caption
+src/Cta.tsx                          Follow pill, like badge
+src/Outro.tsx                        শেষের Like•Comment•Follow•Subscribe কার্ড
+scripts/make-env.mjs                 অডিও → src/env.json (lip-sync)
+scripts/doctor.mjs                   audio + SRT + env চেক
+scripts/render.mjs                   রেন্ডার হেল্পার
+docs/FRIEND_GUIDE.md                 নতুন কারো নিজের ভিডিও বানানোর গাইড
+docs/OPENCODE_PROMPT.md              OpenCode + DeepSeek প্রম্পট
 ```
+
+## নতুন ভিডিও বানাতে চাইলে
+
+`docs/FRIEND_GUIDE.md` পড়ুন, আর OpenCode-তে পেস্ট করার জন্য `docs/OPENCODE_PROMPT.md`।
 
 Character art (`src/art`, `src/types.ts`, `src/theme.ts`, `src/engine/util.ts`)
 এসেছে `bidesh-ferot-remotion` repo থেকে।
@@ -26,8 +36,9 @@ Character art (`src/art`, `src/types.ts`, `src/theme.ts`, `src/engine/util.ts`)
 
 ```powershell
 npm install
-node scripts/make-sfx.mjs
-npx remotion studio src/index.ts
+npm run env                               # ভয়েস → src/env.json (লিপ-সিঙ্ক)
+npm run doctor                            # audio + SRT + env ঠিক আছে কিনা
+npm run studio                            # Remotion Studio প্রিভিউ
 ```
 
 ## Render — লোকালি (`scripts/render.mjs`)

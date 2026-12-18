@@ -21,6 +21,7 @@
     "render:all": "node scripts/render.mjs all",
     "render:long": "node scripts/render.mjs long",
     "list": "node scripts/render.mjs --list",
-    "env": "node scripts/make-env.mjs"
+    "env": "node scripts/make-env.mjs",
+    "doctor": "node scripts/doctor.mjs"
   }
 }
