@@ -25,8 +25,8 @@
     "list": "node scripts/render.mjs --list",
     "env": "node scripts/make-env.mjs",
     "doctor": "node scripts/doctor.mjs",
-    "meta": "node scripts/make-meta.mjs all",
-    "assets": "node scripts/make-assets.mjs all",
-    "publish": "node scripts/make-publish.mjs all"
+    "meta": "node scripts/make-meta.mjs",
+    "assets": "node scripts/make-assets.mjs",
+    "publish": "node scripts/make-publish.mjs"
   }
 }
