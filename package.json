@@ -20,7 +20,6 @@
     "render": "node scripts/render.mjs",
     "render:all": "node scripts/render.mjs all",
     "render:long": "node scripts/render.mjs long",
-    "render:preview": "node scripts/render.mjs all --preview",
     "list": "node scripts/render.mjs --list",
     "env": "node scripts/make-env.mjs"
   }

@@ -7,85 +7,20 @@ on:
         type: choice
         default: all
         options: [all, reel01, reel02, reel03, reel04, reel05, reel06, reel07, reel08, reel09, reel10, long]
-      preview:
-        description: 'ফাস্ট প্রিভিউ (0.5x সাইজ, CRF 28, concurrency 4)'
-        type: boolean
-        default: false
-      frames:
-        description: 'ফ্রেম রেঞ্জ, যেমন 0-299 (প্রথম ৫ সেকেন্ড)। খালি = পুরো ভিডিও'
-        type: string
-        default: ''
-      still:
-        description: 'একটা ফ্রেম PNG (ফ্রেম নম্বর, যেমন 560; শুধু একটা reel/long সিলেক্ট করুন)। খালি = ভিডিও'
-        type: string
-        default: ''
-      crf:
-        description: 'কোয়ালিটি (কম = ভালো, যেমন 18)। খালি = ডিফল্ট'
-        type: string
-        default: ''
-      scale:
-        description: 'রেজোলিউশন স্কেল (যেমন 0.5)। খালি = 1'
-        type: string
-        default: ''
-      outdir:
-        description: 'আউটপুট ফোল্ডার'
-        type: string
-        default: out
-
 jobs:
-  setup:
-    runs-on: ubuntu-latest
-    outputs:
-      ids: ${{ steps.pick.outputs.ids }}
-    steps:
-      - id: pick
-        env:
-          TARGET: ${{ inputs.target }}
-        run: |
-          if [ "$TARGET" = "all" ]; then
-            echo 'ids=["reel01","reel02","reel03","reel04","reel05","reel06","reel07","reel08","reel09","reel10","long"]' >> "$GITHUB_OUTPUT"
-          else
-            echo "ids=[\"$TARGET\"]" >> "$GITHUB_OUTPUT"
-          fi
   render:
-    needs: setup
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        id: ${{ fromJSON(needs.setup.outputs.ids) }}
+        id: ${{ fromJSON((inputs.target || 'all') == 'all' && '["reel01","reel02","reel03","reel04","reel05","reel06","reel07","reel08","reel09","reel10","long"]' || format('["{0}"]', inputs.target)) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20}
       - run: npm install
-      - name: Render
-        env:
-          ID: ${{ matrix.id }}
-          PREVIEW: ${{ inputs.preview }}
-          FRAMES: ${{ inputs.frames }}
-          STILL: ${{ inputs.still }}
-          CRF: ${{ inputs.crf }}
-          SCALE: ${{ inputs.scale }}
-          OUTDIR: ${{ inputs.outdir }}
-        run: |
-          ARGS=("$ID")
-          if [ -n "$STILL" ]; then ARGS+=(--still="$STILL"); fi
-          if [ "$PREVIEW" = "true" ]; then ARGS+=(--preview); fi
-          if [ -n "$FRAMES" ]; then ARGS+=(--frames="$FRAMES"); fi
-          if [ -n "$CRF" ]; then ARGS+=(--crf="$CRF"); fi
-          if [ -n "$SCALE" ]; then ARGS+=(--scale="$SCALE"); fi
-          if [ -n "$OUTDIR" ]; then ARGS+=(--outdir="$OUTDIR"); fi
-          node scripts/render.mjs "${ARGS[@]}"
-      - name: Upload video
-        if: ${{ inputs.still == '' }}
-        uses: actions/upload-artifact@v4
+      - run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.id }}.mp4
+      - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.id }}${{ inputs.preview && '-preview' || '' }}${{ inputs.frames && '-clip' || '' }}
-          path: ${{ inputs.outdir || 'out' }}/*.mp4
-      - name: Upload still
-        if: ${{ inputs.still != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.id }}-still-${{ inputs.still }}
-          path: ${{ inputs.outdir || 'out' }}/stills/*.png
+          name: ${{ matrix.id }}
+          path: out/${{ matrix.id }}.mp4
