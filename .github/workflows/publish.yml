@@ -1,0 +1,32 @@
+name: Publish Pack
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'কোনটার title, description, thumbnail, contact sheet বানাবে (all = reel01–reel10 + long)'
+        type: choice
+        default: all
+        options: [all, reel01, reel02, reel03, reel04, reel05, reel06, reel07, reel08, reel09, reel10, long]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON((inputs.target || 'all') == 'all' && '["reel01","reel02","reel03","reel04","reel05","reel06","reel07","reel08","reel09","reel10","long"]' || format('["{0}"]', inputs.target)) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install
+      - name: Ensure ffmpeg
+        run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Title, description, hashtags → meta
+        run: node scripts/make-meta.mjs ${{ matrix.id }}
+      - name: Thumbnail + contact sheet
+        run: node scripts/make-assets.mjs ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}-pack
+          path: out/publish/${{ matrix.id }}
+          if-no-files-found: error

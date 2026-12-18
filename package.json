@@ -4,9 +4,11 @@
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.5.0",
     "@hugeicons/react": "^1.1.11",
+    "@remotion/bundler": "4.0.549",
     "@remotion/cli": "4.0.549",
     "@remotion/google-fonts": "4.0.549",
     "@remotion/media-utils": "4.0.549",
+    "@remotion/renderer": "4.0.549",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remotion": "4.0.549"
@@ -22,6 +24,9 @@
     "render:long": "node scripts/render.mjs long",
     "list": "node scripts/render.mjs --list",
     "env": "node scripts/make-env.mjs",
-    "doctor": "node scripts/doctor.mjs"
+    "doctor": "node scripts/doctor.mjs",
+    "meta": "node scripts/make-meta.mjs all",
+    "assets": "node scripts/make-assets.mjs all",
+    "publish": "node scripts/make-publish.mjs all"
   }
 }
