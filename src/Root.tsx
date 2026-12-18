@@ -40,7 +40,7 @@ export const Root = () => (
       }} />
     <Composition id="ThumbLong" component={ThumbLong} fps={FPS} width={1280} height={720}
       durationInFrames={1}
-      defaultProps={{reelId: IDS[0] ?? 'reel01', frame: 90, cover: '', coverSub: '', episode: ''} as ThumbLongProps}
+      defaultProps={{reelId: IDS[0] ?? 'reel01', frame: 90, cover: '', coverSub: ''} as ThumbLongProps}
       calculateMetadata={async ({props}) => {
         const data = await loadReel(props.reelId);
         return {props: {...props, data}};

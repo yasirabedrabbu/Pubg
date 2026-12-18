@@ -68,7 +68,6 @@ const run = async () => {
           frame,
           cover: c.cover,
           coverSub: c.coverSub,
-          episode: `${brand.part} • সম্পূর্ণ গল্প`,
         };
         const composition = await selectComposition({
           serveUrl,

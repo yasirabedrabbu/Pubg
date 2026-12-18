@@ -162,12 +162,11 @@ export type ThumbLongProps = {
   frame: number;
   cover: string;
   coverSub: string;
-  episode: string;
   data?: ReelData;
 };
 
 // 1280x720 YouTube thumbnail: frozen horizontal story frame + left title block.
-export const ThumbLong: React.FC<ThumbLongProps> = ({frame, cover, coverSub, episode, data}) => {
+export const ThumbLong: React.FC<ThumbLongProps> = ({frame, cover, coverSub, data}) => {
   if (!data) return null;
   const f = Math.max(0, Math.min(data.frames - 1, Math.round(frame)));
   return (
@@ -201,42 +200,24 @@ export const ThumbLong: React.FC<ThumbLongProps> = ({frame, cover, coverSub, epi
             {cover}
           </div>
         </div>
-        <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
-          {coverSub ? (
-            <div
-              style={{
-                background: '#ffc42e',
-                border: `6px solid ${INK}`,
-                borderRadius: 999,
-                padding: '8px 30px 13px',
-                boxShadow: '0 8px 0 rgba(0,0,0,0.3)',
-                fontFamily: FONT,
-                fontWeight: 800,
-                fontSize: subFont(coverSub, 40),
-                color: INK,
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {coverSub}
-            </div>
-          ) : null}
+        {coverSub ? (
           <div
             style={{
-              background: '#c4333a',
+              background: '#ffc42e',
               border: `6px solid ${INK}`,
               borderRadius: 999,
-              padding: '8px 26px 12px',
+              padding: '8px 34px 13px',
               boxShadow: '0 8px 0 rgba(0,0,0,0.3)',
               fontFamily: FONT,
               fontWeight: 800,
-              fontSize: 32,
-              color: '#fffaf0',
+              fontSize: subFont(coverSub, 40),
+              color: INK,
               whiteSpace: 'nowrap',
             }}
           >
-            {episode}
+            {coverSub}
           </div>
-        </div>
+        ) : null}
       </div>
     </AbsoluteFill>
   );
