@@ -1,7 +1,8 @@
-# 🎬 গল্প জোনাকি স্টাইল ভিডিও — ফ্রেন্ডদের জন্য গাইড
+# 🎬 "গল্প জোনাকি" স্টাইল কার্টুন রিল — স্ক্র্যাচ থেকে বানানোর গাইড
 
-এই প্রজেক্ট যেভাবে বানানো (কার্টুন ক্যারেক্টার, হাতে আঁকা ব্যাকগ্রাউন্ড, লিপ-সিঙ্ক, পিল ক্যাপশন, Follow/Outro কার্ড, ৬০fps ৯:১৬ রিল) — ঠিক সেভাবেই **নিজের অডিও + SRT দিয়ে** ভিডিও বানানোর সম্পূর্ণ গাইড।
-তুমি শুধু অডিও আর SRT ফাইল একটা ফোল্ডারে রাখবে, বাকি কাজ OpenCode + DeepSeek (বা যেকোনো মডেল) করবে — তার জন্য রেডি প্রম্পট আছে: [`docs/OPENCODE_PROMPT.md`](OPENCODE_PROMPT.md)।
+এই গাইডে **কোনো রেডিমেড রিপো লাগবে না**। তুমি শুধু একটা খালি ফোল্ডারে তোমার **ভয়েস অডিও + SRT** রাখবে, তারপর **OpenCode + DeepSeek**-কে একটা প্রম্পট দেবে। মডেল নিজেই Remotion প্রজেক্ট স্ক্র্যাচ থেকে বানাবে — ঠিক এই স্টাইলের কার্টুন ক্যারেক্টার, উষ্ণ ব্যাকগ্রাউন্ড, লিপ-সিঙ্ক, পিল ক্যাপশন, Follow/Outro কার্ড, ৬০fps ৯:১৬ রিল আর ১৬:৯ `long` ভিডিও।
+
+কপি-পেস্ট করার প্রম্পট: [`docs/OPENCODE_PROMPT.md`](OPENCODE_PROMPT.md)
 
 ---
 
@@ -9,33 +10,31 @@
 
 | দরকার | কেন |
 |---|---|
-| **Node.js 20+** | প্রজেক্ট চালানো/রেন্ডার |
-| **Git** | স্টার্টার প্রজেক্ট ক্লোন |
-| **OpenCode + DeepSeek মডেল** | কোড/শট টেবিল বানানোর এজেন্ট |
-| **ffmpeg** (অপশনাল, কিন্তু রাখলে ভালো) | mp3 থেকে লিপ-সিঙ্ক এনভেলপ বের করতে + ভিডিও চেক |
-| GitHub অ্যাকাউন্ট | ক্লাউডে রেন্ডার করতে চাইলে (Actions) |
-
-> ভয়েস ফাইল **mp3 বা wav** দুটোই চলবে। mp3 হলে `ffmpeg` লাগবে (`npm run env` নিজেই ডিকোড করে নেয়)। wav হলে 16-bit PCM হতে হবে।
+| **Node.js 20+** | প্রজেক্ট চালানো ও রেন্ডার |
+| **OpenCode + DeepSeek মডেল** | প্রজেক্ট বানানো ও শট ডিজাইন করার এজেন্ট |
+| **OpenCode-র Remotion skill/plugin** (থাকলে) | Remotion-এর সঠিক API/বেস্ট প্র্যাকটিস — প্রম্পটে বলা আছে এটা যেন ব্যবহার করে |
+| **ffmpeg** (থাকলে ভালো) | mp3 → লিপ-সিঙ্ক এনভেলপ, contact sheet; না থাকলে wav অডিও দাও |
+| **Git** | নিজের কোড সেভ/push করার জন্য |
+| GitHub অ্যাকাউন্ট (ঐচ্ছিক) | ক্লাউডে রেন্ডার করতে (Actions) |
+| **চ্যানেল নাম, ট্যাগলাইন, লোগো** (ঐচ্ছিক) | ব্র্যান্ডিং; না দিলে ডিফল্ট "গল্প জোনাকি" থাকবে |
 
 ---
 
-## ২. ফোল্ডার ও ফাইলের নিয়ম
+## ২. শুধু অডিও আর SRT — কীভাবে রাখবে
+
+একটা খালি ফোল্ডার খোলো (যেমন `my-reels/`), তার ভেতরে অডিও + SRT ফাইলগুলো রাখো। নামের নিয়ম:
 
 ```
-public/
-  brand/
-    logo.webp            ← চ্যানেলের গোল লোগো (চাইলে নিজের লোগো দিয়ে বদলাও)
-  reel01/
-    reel01.mp3           ← ভয়েস অডিও (নাম ফোল্ডারের মতোই: <id>.<ext>)
-    reel01.srt           ← সাবটাইটেল/ডায়ালগ
-  reel02/
-    reel02.mp3
-    reel02.srt
+my-reels/
+  reel01.mp3        ← ভয়েস অডিও (mp3 বা wav)
+  reel01.srt        ← সেই রিলের সাবটাইটেল/ডায়ালগ
+  reel02.mp3
+  reel02.srt
   ...
 ```
 
-- প্রতিটি ভিডিওর জন্য **একটা ফোল্ডার**: `public/<id>/`, ভেতরে `<id>.mp3` আর `<id>.srt`।
-- `<id>` যেমন `reel01`, `reel02` … (ইংরেজি ছোট হাতের অক্ষর, স্পেস ছাড়া)। `reel01`–`reel10` পর্যন্ত সিস্টেমে আগে থেকেই সেটআপ আছে।
+- প্রতিটি রিলের জন্য **একই নামের** একটা অডিও আর একটা SRT: `<id>.mp3` (বা `<id>.wav`) + `<id>.srt`। `<id>` ইংরেজি ছোট হাতের অক্ষর, স্পেস ছাড়া — যেমন `reel01`, `reel02`, `part01`।
+- তুমি চাইলে `public/reel01/reel01.mp3` এভাবে ফোল্ডার করেও রাখতে পারো, বা সব ফাইল একটা `input/` ফোল্ডারে — প্রম্পটে বলা আছে মডেল নিজেই জোড়া মিলিয়ে প্রজেক্টের সঠিক জায়গায় (`public/<id>/<id>.<ext>` + `<id>.srt`) সাজিয়ে নেবে।
 - **SRT ফরম্যাট** (সাধারণ সাবটাইটেল):
   ```
   1
@@ -47,132 +46,156 @@ public/
   00:00:03,830 --> 00:00:04,960
   পরের কথা...
   ```
-  শেষ কিউয়ের পরে অটোমেটিক ১.২ সেকেন্ড গ্যাপ + ৩.৪ সেকেন্ডের **Outro কার্ড** (Like • Comment • Follow • Subscribe) যোগ হয়।
-- **সব রিল একসাথে `long` ভিডিও** (১৬:৯) নিজে থেকেই তৈরি হয় — আলাদা কিছু করতে হয় না।
+- শেষ কিউয়ের শেষ সময় থেকে অটোমেটিক **১.২ সেকেন্ড গ্যাপ + ৩.৪ সেকেন্ডের Outro কার্ড** যোগ হবে; তাই SRT-তে আলাদা করে outro/intro লিখতে হবে না।
+- প্রতিটি রিল ১৫–৬০ সেকেন্ড হলে ভালো (৬০fps-এ রেন্ডার)। সব রিল একসাথে একটা **`long` ভিডিও (১৯২০×১০৮০)** নিজে থেকেই তৈরি হবে।
+- চ্যানেলের লোগো দিতে চাইলে `logo.webp`/`logo.png` ফাইলটাও ফোল্ডারে রাখো (না দিলে মডেল একটা সহজ SVG লোগো বানিয়ে নেবে)।
 
 ---
 
 ## ৩. ধাপে ধাপে শুরু
 
-### ধাপ ১ — স্টার্টার প্রজেক্ট নামাও
-```powershell
-git clone https://github.com/yasirabedrabbu/Pubg.git my-reels
-cd my-reels
-npm install
+### ধাপ ১ — ফোল্ডার রেডি
+- খালি `my-reels/` ফোল্ডারে নিজের `<id>.mp3` (বা `.wav`) আর `<id>.srt` ফাইলগুলো রাখো।
+- (ঐচ্ছিক) চ্যানেলের লোগো ফাইল রাখো।
+
+### ধাপ ২ — OpenCode খোলো
+1. OpenCode-তে এই ফোল্ডারটাই ওয়ার্কস্পেস হিসেবে খোলো।
+2. মডেল হিসেবে **DeepSeek** সিলেক্ট করো।
+3. Remotion-এর কোনো skill/plugin/MCP থাকলে সেটা চালু/ইনস্টল করো (প্রম্পটে বলা আছে সেটার নির্দেশনা মেনে চলতে)।
+
+### ধাপ ৩ — প্রম্পট পেস্ট করো
+[`docs/OPENCODE_PROMPT.md`](OPENCODE_PROMPT.md)-এর পুরো প্রম্পট কপি করে OpenCode-তে পেস্ট করো। শুরুতে `[ ]` দেওয়া জায়গাগুলোতে নিজের তথ্য বসাতে পারো:
+
 ```
-(অথবা দোস্তের কাছ থেকে এই ফোল্ডারটার কপি নাও।)
-
-### ধাপ ২ — নিজের অডিও + SRT বসাও
-- `public/reel01/` ফোল্ডারে **নিজের `reel01.mp3` আর `reel01.srt`** রাখো (পুরোনো ফাইল রিপ্লেস)।
-- অন্য রিল দরকার হলে `public/reel02/`, `public/reel03/`… এভাবে বানাও।
-- পুরোনো গল্পের যে রিলগুলো লাগবে না সেগুলোর ফোল্ডার মুছে দাও (বা `src/data.ts`-এর `IDS`-এ শুধু তোমার রিলগুলোর আইডি রাখো)।
-- নতুন রিলের আইডি `reel10`-এর বেশি হলে (`reel11`…) `src/data.ts`-এর `IDS`, `.github/workflows/render.yml`-এর `options`/ম্যাট্রিক্স লিস্টে যোগ করতে হবে — মডেলকে বললে সে করে দেবে।
-
-### ধাপ ৩ — OpenCode-তে প্রম্পট পেস্ট করো
-1. এই ফোল্ডারে OpenCode খোলো, মডেল হিসেবে **DeepSeek** সিলেক্ট করো।
-2. [`docs/OPENCODE_PROMPT.md`](OPENCODE_PROMPT.md)-এর পুরো প্রম্পট কপি করে পেস্ট করো (দরকার হলে নিজের চ্যানেল নাম/ব্র্যান্ড লিখে দাও)।
-3. মডেল নিজেই SRT পড়ে, শট-টেবিল (`src/scenes/Story.tsx`) বানায়, দরকার হলে নতুন ক্যারেক্টার/ব্যাকগ্রাউন্ড যোগ করে, `src/env.json` বানায় আর স্টিল রেন্ডার করে চেক করে।
-
-### ধাপ ৪ — নিজে যাচাই করো
-```powershell
-npm run env        # অডিও থেকে লিপ-সিঙ্ক এনভেলপ → src/env.json
-npm run doctor     # অডিও+SRT+env ঠিক আছে কিনা দেখায়
-npm run studio     # Remotion Studio-তে লাইভ প্রিভিউ
-npm run render -- reel01   # শুধু reel01 → out/reel01.mp4
-npm run render:all          # সব রিল + long
+- চ্যানেলের নাম: [তোমার চ্যানেলের নাম]
+- ট্যাগলাইন: [তোমার ট্যাগলাইন]
+- সিরিজের নাম: [তোমার গল্প/সিরিজের নাম]
+- পর্ব: [পর্ব ০১]
+- লোগো: [logo.webp থাকলে জানাও]
 ```
 
-### ধাপ ৫ — GitHub দিয়ে রেন্ডার (ঐচ্ছিক)
-1. নিজের GitHub রিপোতে push করো।
-2. **Actions → Render → Run workflow** → **target** ড্রপডাউন থেকে `all` বা একটা রিল বেছে নাও।
+না বদলালে ডিফল্ট ব্র্যান্ডিং ("গল্প জোনাকি" / "গল্পে গল্পে শিখি") ব্যবহার হবে।
+
+### ধাপ ৪ — মডেল যা করবে, তুমি যা দেখবে
+মডেল নিজে থেকেই:
+- Remotion প্রজেক্ট স্ক্যাফোল্ড করবে (`package.json`, `src/`, `scripts/`, `.github/workflows/`)
+- SRT পড়ে প্রতিটি লাইনের জন্য ক্যারেক্টার, এক্সপ্রেশন, পোজ, ব্যাকগ্রাউন্ড/শট ঠিক করবে
+- ক্যারেক্টার/ব্যাকগ্রাউন্ড SVG কোডে আঁকবে (কোনো বাইরের ছবি লাগবে না)
+- `npm run env` চালিয়ে অডিও থেকে লিপ-সিঙ্ক `src/env.json` বানাবে
+- স্টিল রেন্ডার করে নিজে চোখে দেখে ভুল ঠিক করবে
+
+তুমি মাঝে মাঝে স্টিলগুলো খুলে দেখো (OpenCode যে PNG পাথ দেবে)। পছন্দ না হলে সহজ ভাষায় বলো, যেমন:
+- "reel01-এর ৩ নম্বর লাইনে শিরিনকে রান্নাঘরে রাগী করে দাও"
+- "এই দৃশ্যে ব্যাকগ্রাউন্ডটা দিনের বাজার না রাতের বাজার হোক"
+- "ক্যাপশন আরেকটু বড় করো"
+
+### ধাপ ৫ — নিজে যাচাই ও রেন্ডার
+```powershell
+npm run doctor                  # অডিও + SRT + env সব ঠিক আছে কিনা
+npm run studio                  # Remotion Studio-তে লাইভ প্রিভিউ
+npm run render -- reel01        # শুধু reel01 → out/reel01.mp4
+npm run render -- long          # ফুল ভিডিও (1920x1080) → out/long.mp4
+npm run render:all              # সব রিল + long
+npm run list                    # কোন কোন আইডি আছে
+```
+> Windows-এ ফোল্ডারের নামে স্পেস থাকলে সরাসরি `npx remotion ...` না চালিয়ে `npm run render -- <id>` ব্যবহার করো।
+
+### ধাপ ৬ — GitHub Actions দিয়ে রেন্ডার (ঐচ্ছিক)
+মডেল `.github/workflows/render.yml` বানিয়ে দেবে:
+1. নিজের GitHub রিপোতে কোড push করো।
+2. **Actions → Render → Run workflow** → **target** ড্রপডাউন থেকে `all` (সব রিল + long) বা একটা আইডি বেছে নাও।
 3. শেষ হলে **Artifacts** থেকে `<id>.mp4` ডাউনলোড করো।
 
-### ধাপ ৬ — Title, Description, Thumbnail (ঐচ্ছিক কিন্তু কাজে লাগবে)
-- **Actions → Publish Pack → Run workflow** → `target` বাছো (`all` / `reel01`…`reel10` / `long`)।
-- আর্টিফ্যাক্ট `<id>-pack`-এ পাবে: `meta.txt` (কপি-পেস্ট রেডি title + ৩টা অপশন + description + pinned comment + hashtags), `meta.json`, `thumb_<id>.png` (রিল ১০৮০×১৯২০, long ১২৮০×৭২০) আর `contact_<id>.jpg` (১৬ ফ্রেমের গ্রিড)।
-- লোকালি: `npm run publish` (সব) বা `node scripts/make-meta.mjs reel01` / `node scripts/make-assets.mjs reel01`।
-- টাইটেল/হুক/কমেন্ট-বেইট বদলাতে `content/reels.json` এডিট করো — `long`-এর chapters (00:00, 00:36, …) নিজে থেকেই হিসাব হয়।
+### ধাপ ৭ — Title, Description, Thumbnail (ঐচ্ছিক)
+মডেল আরেকটা ওয়ার্কফ্লো `.github/workflows/publish.yml` (**Publish Pack**) বানিয়ে দেবে:
+1. **Actions → Publish Pack → Run workflow** → **target** বাছো।
+2. আর্টিফ্যাক্ট `<id>-pack`-এ পাবে:
+   - `meta.txt` — কপি-পেস্ট রেডি recommended title + ৩টা title option, description, pinned comment, hashtags
+   - `meta.json` — একই তথ্য JSON-এ (অটো আপলোডের জন্য)
+   - `thumb_<id>.png` — রিলের ১০৮০×১৯২০ কভার; `long`-এর ১২৮০×৭২০ YouTube thumbnail
+   - `contact_<id>.jpg` — পুরো ভিডিওর ১৬টা ফ্রেমের ৪×৪ গ্রিড (সেরা ফ্রেম বেছে নিতে)
+3. টাইটেল/হুক/সামারি/কমেন্ট-বেইট বদলাতে `content/reels.json` এডিট করো; `long`-এর chapters অটো হিসাব হয়।
+4. লোকালি: `npm run publish` (সব) বা `node scripts/make-meta.mjs reel01` / `node scripts/make-assets.mjs reel01`।
 
 ---
 
 ## ৪. স্টাইল চিট-শিট — "গল্প জোনাকি" লুক
 
-পুরো ডিটেইল: [`REFERENCE_BRIEF.md`](../REFERENCE_BRIEF.md)। সংক্ষেপে:
+প্রম্পটে এই পুরো স্পেসিফিকেশনই বিস্তারিত আছে; সংক্ষেপে:
 
 | অংশ | নিয়ম |
 |---|---|
-| **ক্যানভাস** | রিল ১০৮০×১৯২০ (৯:১৬), `long` ১৯২০×১০৮০ (১৬:৯), **৬০ fps**, H.264 + AAC |
-| **ক্যারেক্টার** | গোল মাথা, বড় চোখ, মোটা ডার্ক আউটলাইন `#241610`, রঙিন পোশাক, ভিন্ন হেয়ারস্টাইল/গোঁফ/দাড়ি/চশমা। ১১ জন রেডি: `shirin, amena, mitu, tania, sajib, matin, rayhan, rifat, bacchu, kamal, kashem` |
-| **এক্সপ্রেশন** | `neutral, happy, warm, serious, worry, sad, shock, angry, sarcastic, laugh, excited, cry, comic, mystery` |
-| **লিপ-সিঙ্ক** | `src/env.json` থেকে (রেন্ডারে অডিও ডিকোড হয় না — তাই `Unable to decode audio data` এরর আসে না) |
-| **ব্যাকগ্রাউন্ড** | ৮টা সেট: `kitchen, living, bazar, office, canteen, rain, owner, night` — সাথে ফ্যান, পর্দা, ভাপ, বৃষ্টি, ঘড়ি, বাল্বের মতো অ্যানিমেশন |
-| **ক্যাপশন** | নিচে ডার্ক রাউন্ডেড পিল, Noto Sans Bengali বোল্ড, একটা কী-ওয়ার্ড হলুদ `#ffc42e`, স্প্রিং পপ-ইন |
-| **HUD** | বাঁ ওপরে ব্র্যান্ড ব্যাজ (লোগো + চ্যানেল নাম + ট্যাগলাইন) ও Follow পিল; ডানে ওপরে FX/এক্সপ্রেশন ব্যানার — দুটো কলাম আলাদা, ওভারল্যাপ হয় না |
-| **Outro** | শেষ ৩.৪ সেকেন্ডে ক্রিম কার্ড — লোগো, Like • Comment • Follow • Subscribe (Hugeicons আইকন), এপিসোড লেবেল |
+| **ক্যানভাস** | রিল ১০৮০×১৯২০ (৯:১৬), `long` ১৯২০×১০৮০ (১৬:৯), **৬০ fps**, H.264 + AAC (MP4 faststart) |
+| **ক্যারেক্টার** | গোল মাথা, বড় চকচকে চোখ, মোটা ডার্ক আউটলাইন `#241610` (`stroke-linejoin/linecap: round`), উষ্ণ ত্বকের রং, রঙিন পোশাক, ভিন্ন হেয়ারস্টাইল/গোঁফ/দাড়ি/চশমা/টিপ; পোজ: দাঁড়ানো/বসা/হাঁটা; হাতে প্রপ (ফোন, ব্যাগ, চা, খাতা, টাকা) |
+| **এক্সপ্রেশন** | `neutral, happy, warm, serious, worry, sad, shock, angry, sarcastic, laugh, excited, cry, comic, mystery` — চোখের ভুরু/আকৃতি ও মুখ বদলায় |
+| **লিপ-সিঙ্ক** | ভয়েসের RMS এনভেলপ (`src/env.json`, ৬০ samples/sec) থেকে মুখের শেপ `X/B/C/D`; রেন্ডার-টাইমে অডিও ডিকোড হয় না |
+| **ব্যাকগ্রাউন্ড** | ৮টা সেট: `kitchen, living, bazar, office, canteen, rain, owner, night` — সাথে ফ্যান, পর্দা, ভাপ, বৃষ্টি, ঘড়ি, বাল্বের মতো সূক্ষ্ম অ্যানিমেশন; উষ্ণ হাতে-আঁকা ফ্ল্যাট রং |
+| **ক্যাপশন** | নিচে ডার্ক রাউন্ডেড পিল (Noto Sans Bengali বোল্ড, ৫৮px), একটা কী-ওয়ার্ড হলুদ `#ffc42e`, স্প্রিং পপ-ইন |
+| **HUD** | বাঁ ওপরে ব্র্যান্ড ব্যাজ (লোগো + চ্যানেল নাম + ট্যাগলাইন) ও Follow পিল; ডানে ওপরে FX/এক্সপ্রেশন ব্যানার — দুটো আলাদা কলাম, ওভারল্যাপ হয় না |
+| **Follow পিল** | শুধু রিলে: "Follow ➜ পরের Reel" (Hugeicons আইকন); `long`-এ নেই |
+| **Like পপ** | ৮–১০ সেকেন্ডে ডান দিকে কমলা গোল ব্যাজে Hugeicons ThumbsUp |
+| **Outro** | শেষ ৩.৪ সেকেন্ডে ক্রিম কার্ড — লোগো, Like • Comment • Follow • Subscribe (Hugeicons আইকন), এপিসোড লেবেল; মোবাইলে (৯:১৬) বড় ও ভরাট |
 | **সেফ জোন** | নিচের ১৫% আর ডানের ১২% ফাঁকা (সোশ্যাল প্ল্যাটফর্মের বাটন/ক্যাপশন ঢেকে না দেয়) |
 | **SFX** | কোনো whoosh/pop/zir-zir নেই — শুধু ভয়েস |
+| **কালার** | দেয়াল `#fbeccd/#f7d99a/#f4d8a4/#ecd9b3`; কাঠ `#a55b3a/#8b5a36/#c9924f/#d99a5a`; পোশাক `#c4333a #e8b23a #2b8a68 #1f3a63 #3f74b8 #8b57b8`; বৃষ্টি `#4f6382→#7c92b0→#aab8cb` + `#ffd98a`; মেঝে `#d49a68/#c98a58/#b9794a` |
 
 ---
 
-## ৫. নিজের ব্র্যান্ড/নাম বদলাতে চাইলে
+## ৫. মডেলের কাছে পরে কী চাইতে পারো
 
-| কী বদলাবে | কোথায় |
-|---|---|
-| চ্যানেলের নাম | `src/Brand.tsx` → `BRAND_BN` (আর `Cta.tsx`/`Outro.tsx`-এ লেখা টেক্সট) |
-| লোগো | `public/brand/logo.webp` ফাইলটা রিপ্লেস করো (গোল/square ছবি) |
-| ট্যাগলাইন ("গল্পে গল্পে শিখি") | `src/Cta.tsx` ও `src/Outro.tsx` |
-| আউট্রোর লাইন ("গল্পটা ভালো লাগলে…") | `src/Outro.tsx` |
-| এপিসোড নম্বর | `src/Outro.tsx` (শেষের নেভি পিল) |
-
----
-
-## ৬. নতুন কিছু যোগ করতে চাইলে
-
-- **নতুন ক্যারেক্টার** → `src/toon/spec.ts`-এর `TOON`-এ একটা এন্ট্রি যোগ করো (id, skin, hair, hairStyle, facial, age, female, height, build, outfit, bottom, shoes, acc)। তারপর `Story.tsx`-এর শটে সেই নাম ব্যবহার করো।
-- **নতুন জায়গা/ব্যাকগ্রাউন্ড** → `src/toon/Backdrop.tsx`-এ আরেকটা সেট বানিয়ে `Place` টাইপে নাম যোগ করো।
-- **নতুন অডিও/ভয়েস এডিট করলে** → আবার `npm run env` চালাও।
-- **কনফিগ/শট বদলালে** → `npx tsc --noEmit` চালিয়ে এরর নেই নিশ্চিত হও।
+- **নতুন ক্যারেক্টার:** "রহিম নামে ৬০ বছরের একটা চাচা যোগ করো — সাদা পাঞ্জাবি, চশমা, হালকা ধূসর চুল" → মডেল `src/toon/spec.ts`-এ স্পেক যোগ করে শটে বসাবে।
+- **নতুন জায়গা:** "স্টেশনের প্ল্যাটফর্ম ব্যাকগ্রাউন্ড যোগ করো" → `src/toon/Backdrop.tsx`-এ নতুন সেট।
+- **শট বদলানো:** "reel02-এর ৪ নম্বর লাইনে সজীবের বদলে বাচ্চুকে বসিয়ে দাও, মুড happy"।
+- **ব্র্যান্ড বদলানো:** "চ্যানেলের নাম 'X' করো, ট্যাগলাইন 'Y', লোগো `logo.png`"।
+- **অডিও/SRT বদলালে:** "env আবার বানাও" → `npm run env` (মডেল নিজেই করে নেবে)।
+- **নতুন রিল যোগ:** `reel11.mp3` + `reel11.srt` ফোল্ডারে রাখো, বলো "reel11 যোগ করে শট বানাও আর `src/data.ts`-এর `IDS` ও render.yml-এর target লিস্টে যোগ করো"।
 
 ---
 
-## ৭. সাধারণ সমস্যা ও সমাধান
+## ৬. সাধারণ সমস্যা ও সমাধান
 
 | সমস্যা | কারণ / সমাধান |
 |---|---|
-| `Unable to decode audio data` | পুরোনো `useAudioData` পদ্ধতি; এখানে `src/env.json` ব্যবহার হয় — `npm run env` চালাও |
-| ভিডিও নিঃশব্দ | রেন্ডারে `public/<id>/<id>.mp3` নেই বা নাম ভুল; `npm run doctor` দেখো |
-| পিল ক্যাপশন/টেক্সট কাটছে | ক্যাপশনের টেক্সট ছোট করো বা `src/Captions.tsx`-এর ফন্ট/সাইজ ঠিক করো |
-| CI-তে ফাইল ৪০৪ | ফোল্ডারের নাম অবশ্যই ছোট হাতের `public/` (Linux কেস-সেন্সিটিভ) |
-| `mp3` Git-এ যায় না | `.gitignore`-এ `*.wav` আছে, mp3 ট্র্যাক হয় — mp3 কমিট করো |
-| রেন্ডার খুব ধীর | শট/ফ্রেম কমাও, `--frames` দিয়ে ছোট ক্লিপে টেস্ট করো; GitHub Actions-এ রেন্ডার করো |
-| আউটপুট ফ্রিজ/আটকায় | ফাইলের সাইজ/ডিকোডার সমস্যা হতে পারে — `ffprobe` দিয়ে fps/duration দেখো, ছোট CRF/বিটরেটে রেন্ডার করো |
-| রিলের আইডি মিলছে না | `src/data.ts`-এর `IDS` আর `public/` ফোল্ডারের নাম এক রাখো |
+| `Unable to decode audio data` | রেন্ডার-টাইমে `useAudioData` অপসারণ করো; লিপ-সিঙ্ক `src/env.json` থেকে (`npm run env` চালাও) |
+| ভিডিও নিঃশব্দ | `public/<id>/<id>.mp3` (বা `.wav`) ফাইল আছে কিনা ও নাম মিলছে কিনা দেখো; `npm run doctor` চালাও |
+| লিপ-সিঙ্ক হচ্ছে না | অডিও বদলে `npm run env` চালাওনি; env-এর দৈর্ঘ্য শেষ কিউয়ের সাথে মিলাও |
+| ক্যাপশন কাটছে | `Captions.tsx`-এ ফন্ট/সাইজ/প্যাডিং ঠিক করো; লাইন ভেঙে দেখাও |
+| CI-তে ৪০৪ / সাদা ফ্রেম | Linux-এ ফাইলনেম case-sensitive — `public/` ফোল্ডার ছোট হাতের, `<id>` ফোল্ডারের নাম হুবহু মিলতে হবে;kichu ফাইল `.gitignore`-এ আটকে আছে কিনা দেখো |
+| mp3 Git-এ যায় না | `.gitignore`-এ `*.wav` রাখো, কিন্তু mp3 ট্র্যাক করো; অথবা CI-র জন্য mp3 কমিট করো |
+| রেন্ডার খুব ধীর | `--scale=0.5 --crf=28` দিয়ে প্রিভিউ টেস্ট করো; পুরো রেন্ডার GitHub Actions-এ করো |
+| আউটপুট ফ্রিজ/আটকায় | ফাইল সাইজ/কোডেক সমস্যা — `ffprobe` দিয়ে fps/duration/profile দেখো; CRF একটু বাড়াও (২০–২৪), H.264/yuv420p/AAC রাখো |
+| OpenCode প্রম্পটের মাঝে থেমে গেল | বলো: "যেখানে আছে সেখান থেকে চালিয়ে যাও; এখন X করো" — প্রম্পটে ধাপে ধাপে চেকলিস্ট আছে |
+| স্টিলে ক্যারেক্টার দেখা যাচ্ছে না | `Story.tsx`-এর শট টেবিলে `cueIndex`/আইডি/এক্সপ্রেশন বানান মেলাও; `npx tsc --noEmit` চালাও |
 
 ---
 
-## ৮. কোন ফাইল কী করে
+## ৭. মডেল যে ফাইলগুলো বানাবে (রেফারেন্স স্ট্রাকচার)
 
-| ফাইল | কাজ |
-|---|---|
-| `src/data.ts` | রিলের তালিকা (`IDS`), SRT পড়া, মোট ফ্রেম হিসাব (৬০fps) |
-| `src/Root.tsx` | ১০টা রিল + `long` কম্পোজিশন রেজিস্টার |
-| `src/Reel.tsx` | এক রিলের লেয়ার: Story → Audio → Captions → Cta → Outro |
-| `src/scenes/Story.tsx` | **শট টেবিল `R`** (কোন কিউতে কে কোথায়, কী মুড, কী প্রপ/FX) + ক্যামেরা/জেসচার |
-| `src/toon/spec.ts` | ক্যারেক্টারদের চেহারা/পোশাক (TOON) |
-| `src/toon/ToonCharacter.tsx` | ক্যারেক্টার আঁকা (মুখ, চোখ, চুল, হাত, লিপ-সিঙ্ক) |
-| `src/toon/Backdrop.tsx` | ৮টা ব্যাকগ্রাউন্ড সেট |
-| `src/Captions.tsx` | নিচের পিল সাবটাইটেল + হলুদ কী-ওয়ার্ড |
-| `src/Brand.tsx` | চ্যানেল লোগো + নাম |
-| `src/Cta.tsx` | ব্র্যান্ড ব্যাজ, Follow পিল, লাইক পপ |
-| `src/Outro.tsx` | শেষের Like/Comment/Follow/Subscribe কার্ড |
-| `src/icons.tsx` | Hugeicons আইকন র‍্যাপার |
-| `src/env.json` | ভয়েসের লিপ-সিঙ্ক এনভেলপ (`npm run env` বানায়) |
-| `scripts/make-env.mjs` | অডিও → `env.json` |
-| `scripts/doctor.mjs` | অডিও/SRT/env রেডি কিনা চেক |
-| `scripts/render.mjs` | রেন্ডার হেল্পার (`reel01` / `long` / `all`) |
-| `scripts/make-meta.mjs` | title/description/hashtags/chapters → `out/publish/<id>/meta.*` |
-| `scripts/make-assets.mjs` | thumbnail + contact sheet → `out/publish/<id>/` |
-| `scripts/make-publish.mjs` | একসাথে meta + thumbnail + sheet |
-| `content/reels.json` | রিলের টাইটেল/হুক/সামারি/কমেন্ট-বেইট (এডিট করার জায়গা) |
-| `docs/OPENCODE_PROMPT.md` | OpenCode-তে পেস্ট করার প্রম্পট |
-| `REFERENCE_BRIEF.md` | রেফারেন্স স্টাইলের পূর্ণাঙ্গ ব্রিফ |
+```
+package.json                 remotion, @remotion/cli, google-fonts, hugeicons, react...
+src/index.ts                 registerRoot
+src/Root.tsx                 reelXX + long (+ ThumbReel/ThumbLong) কম্পোজিশন
+src/data.ts                  IDS, SRT পার্সিং, frames হিসাব
+src/Reel.tsx                 Story + Audio + Captions + Cta + Outro
+src/scenes/Story.tsx         শট টেবিল R + ক্যামেরা/পোজ/প্রপ/FX
+src/toon/spec.ts             ক্যারেক্টার ডিজাইন ডেটা
+src/toon/ToonCharacter.tsx   ক্যারেক্টার SVG আঁকা + লিপ-সিঙ্ক
+src/toon/Backdrop.tsx        ব্যাকগ্রাউন্ড সেট
+src/Captions.tsx             পিল সাবটাইটেল + হলুদ কী-ওয়ার্ড
+src/Brand.tsx                লোগো + চ্যানেল নাম
+src/Cta.tsx                  ব্র্যান্ড ব্যাজ, Follow পিল, লাইক পপ
+src/Outro.tsx                ৩.৪s Like/Comment/Follow/Subscribe কার্ড
+src/icons.tsx                Hugeicons র‍্যাপার
+src/env.json                 লিপ-সিঙ্ক এনভেলপ (auto)
+scripts/make-env.mjs         অডিও → env.json (mp3 হলে ffmpeg)
+scripts/doctor.mjs           audio + SRT + env চেক
+scripts/render.mjs           reelXX / long / all রেন্ডার হেল্পার
+scripts/make-meta.mjs        title/description/hashtags/chapters
+scripts/make-assets.mjs      thumbnail + contact sheet
+scripts/make-publish.mjs     মেটা + অ্যাসেট একসাথে
+content/reels.json           টাইটেল/হুক/সামারি/কমেন্ট-বেইট এডিট করার জায়গা
+.github/workflows/render.yml রেন্ডার (target ড্রপডাউন)
+.github/workflows/publish.yml Publish Pack (target ড্রপডাউন)
+```
+
+**মনে রাখো:** তোমার এই ফোল্ডারে ওই ফাইলগুলো আগে থেকে নেই — OpenCode প্রম্পট পাওয়ার পর নিজেই এগুলো বানাবে। তোমার শুধু অডিও + SRT (আর চাইলে লোগো) থাকলেই যথেষ্ট।
