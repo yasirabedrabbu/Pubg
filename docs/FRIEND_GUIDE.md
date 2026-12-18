@@ -87,6 +87,12 @@ npm run render:all          # সব রিল + long
 2. **Actions → Render → Run workflow** → **target** ড্রপডাউন থেকে `all` বা একটা রিল বেছে নাও।
 3. শেষ হলে **Artifacts** থেকে `<id>.mp4` ডাউনলোড করো।
 
+### ধাপ ৬ — Title, Description, Thumbnail (ঐচ্ছিক কিন্তু কাজে লাগবে)
+- **Actions → Publish Pack → Run workflow** → `target` বাছো (`all` / `reel01`…`reel10` / `long`)।
+- আর্টিফ্যাক্ট `<id>-pack`-এ পাবে: `meta.txt` (কপি-পেস্ট রেডি title + ৩টা অপশন + description + pinned comment + hashtags), `meta.json`, `thumb_<id>.png` (রিল ১০৮০×১৯২০, long ১২৮০×৭২০) আর `contact_<id>.jpg` (১৬ ফ্রেমের গ্রিড)।
+- লোকালি: `npm run publish` (সব) বা `node scripts/make-meta.mjs reel01` / `node scripts/make-assets.mjs reel01`।
+- টাইটেল/হুক/কমেন্ট-বেইট বদলাতে `content/reels.json` এডিট করো — `long`-এর chapters (00:00, 00:36, …) নিজে থেকেই হিসাব হয়।
+
 ---
 
 ## ৪. স্টাইল চিট-শিট — "গল্প জোনাকি" লুক
@@ -164,5 +170,9 @@ npm run render:all          # সব রিল + long
 | `scripts/make-env.mjs` | অডিও → `env.json` |
 | `scripts/doctor.mjs` | অডিও/SRT/env রেডি কিনা চেক |
 | `scripts/render.mjs` | রেন্ডার হেল্পার (`reel01` / `long` / `all`) |
+| `scripts/make-meta.mjs` | title/description/hashtags/chapters → `out/publish/<id>/meta.*` |
+| `scripts/make-assets.mjs` | thumbnail + contact sheet → `out/publish/<id>/` |
+| `scripts/make-publish.mjs` | একসাথে meta + thumbnail + sheet |
+| `content/reels.json` | রিলের টাইটেল/হুক/সামারি/কমেন্ট-বেইট (এডিট করার জায়গা) |
 | `docs/OPENCODE_PROMPT.md` | OpenCode-তে পেস্ট করার প্রম্পট |
 | `REFERENCE_BRIEF.md` | রেফারেন্স স্টাইলের পূর্ণাঙ্গ ব্রিফ |
